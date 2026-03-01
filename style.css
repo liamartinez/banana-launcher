@@ -1,0 +1,86 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+#overlay.dragging {
+  cursor: grabbing;
+}
+
+#handle {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+#handle.active {
+  background: rgba(255, 200, 50, 0.3);
+  border-color: rgba(255, 200, 50, 0.7);
+  transform: translateX(-50%) scale(1.15);
+}
+
+#handle-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  transform: rotate(180deg);
+  transition: color 0.15s;
+}
+
+#handle.active #handle-arrow {
+  color: rgba(255, 200, 50, 0.8);
+}
+
+#status {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
